@@ -1,0 +1,189 @@
+{
+  "@@locale": "de",
+  "appTitle": "MeshSense",
+  "rooms": "Räume",
+  "dashboard": "Dashboard",
+  "settings": "Einstellungen",
+  "connected": "Verbunden",
+  "disconnected": "Getrennt",
+  "notConnected": "Nicht verbunden",
+  "add": "Hinzufügen",
+  "scanQrCode": "QR-Code scannen",
+  "control": "Steuerung",
+  "fan": "Lüfter",
+  "light": "Licht",
+  "sensor": "Sensor",
+  "on": "AN",
+  "off": "AUS",
+  "turnOn": "Einschalten",
+  "turnOff": "Ausschalten",
+  "airQualityGood": "Die Luftqualität ist gut.",
+  "language": "Sprache",
+  "german": "Deutsch",
+  "english": "Englisch",
+  "systemLanguage": "Systemsprache",
+  "systemReady": "System bereit",
+  "meshOffline": "Mesh offline",
+  "searchingProxy": "Suche beste Proxy-Node...",
+  "device": "Gerät",
+  "historyData": "Verlaufsdaten",
+  "faq": "FAQ",
+  "setupGuide": "Setup-Anleitung",
+  "aboutApp": "Über MeshSense",
+  "disconnect": "Trennen",
+  "confirmDisconnect": "Möchtest du wirklich die Verbindung trennen?",
+  "confirmDisconnectSubtitle": "Möchtest du wirklich die Verbindung zum Master-Knoten trennen? Du erhältst dann keine Sensordaten mehr.",
+  "cancel": "Abbrechen",
+  "temperature": "Temperatur",
+  "humidity": "Luftfeuchtigkeit",
+  "co2Level": "CO₂ Level",
+  "ventilationRequired": "Lüften!",
+  "immediateVentilation": "SOFORT LÜFTEN!",
+  "okUnderstood": "OK, verstanden",
+  "navigation": "NAVIGATION",
+  "appearance": "DARSTELLUNG",
+  "lightMode": "Hell",
+  "darkMode": "Dunkel",
+  "autoMode": "Auto",
+  "logging": "Logging",
+  "active": "Aktiv",
+  "inactive": "Inaktiv",
+  "measureInterval": "Messintervall",
+  "everyXMinutes": "Alle {minutes} Minuten",
+  "@everyXMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "autoFan": "Auto-Lüfter",
+  "firmwareControlled": "Firmware-gesteuert ab CO₂ > 1000 ppm",
+  "helpInfo": "HILFE & INFO",
+  "critical": "Kritisch",
+  "poor": "Schlecht",
+  "moderate": "Mittel",
+  "good": "Gut",
+  "airGetsStuffy": "LUFT WIRD STICKIG",
+  "openWindowQuestion": "Fenster öffnen?",
+  "criticalLuft": "🚨 KRITISCH!",
+  "badLuft": "⚠️ SCHLECHTE LUFT",
+  "pleaseVentilate": "Bitte lüften!",
+  "noData": "Keine Daten",
+  "waitingForData": "Warte auf Sensordaten...",
+  "windowOpenRecommended": "Bitte Fenster öffnen",
+  "allValuesGreen": "Alle Werte im grünen Bereich",
+  "ofLimit": "des Grenzwerts",
+  "warm": "Warm",
+  "cold": "Kalt",
+  "comfort": "Komfort",
+  "tooHumid": "Zu feucht",
+  "tooDry": "Zu trocken",
+  "optimal": "Optimal",
+  "history": "Verlauf",
+  "points": "Punkte",
+  "gatheringData": "Sammle Daten...",
+  "sensorDisabled": "Sensor deaktiviert",
+  "noDataReceived": "Keine Daten werden empfangen",
+  "ventilationActive": "Stoßlüftung aktiv",
+  "fanStillRunning": "Lüfter läuft noch {time}",
+  "@fanStillRunning": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "stop": "Stoppen",
+  "running": "Läuft",
+  "noControlAvailable": "Keine Steuerung verfügbar",
+  "onlySensorFunctions": "Dieser Raum hat nur Sensor-Funktionen",
+  "ventilationTitle": "Stoßlüftung",
+  "ventilationDescriptionActive": "Lüfter läuft automatisch ab und schaltet danach aus",
+  "ventilationDescriptionInactive": "Lüfter automatisch für eine festgelegte Zeit einschalten",
+  "hot": "Heiß",
+  "high": "Hoch",
+  "bluetoothRequired": "Bluetooth erforderlich",
+  "activateBluetooth": "Bitte aktiviere Bluetooth, um die Sensordaten zu empfangen.",
+  "selectDevice": "Gerät auswählen",
+  "noDevicesFound": "Keine Geräte gefunden.",
+
+  "noRoomsYet": "Noch keine Räume",
+  "scanQrHint": "Scanne den QR-Code auf deiner Node\num einen Raum hinzuzufügen",
+  "tapToConnect": "Tippen zum Verbinden",
+  "setupNode": "Node einrichten",
+  "newRoom": "Neuer Raum",
+  "roomName": "Raum-Name",
+  "roomNameHint": "z.B. Küche, Bad, Büro...",
+  "equipment": "Ausstattung:",
+  "sensorDescription": "CO₂, Temp, Luftfeuchte",
+  "nodeTypeLabel": "Node-Typ:",
+  "meshOnly": "Mesh-Only",
+  "setup": "Einrichten",
+  "nameRoom": "Raum benennen",
+  "next": "Weiter",
+  "invalidQrCode": "❌ Ungültiger QR-Code",
+  "nodeAlreadyAdded": "⚠️ Diese Node ist bereits hinzugefügt",
+  "invalidMacAddress": "❌ Ungültige MAC-Adresse",
+  "connectingToNode": "🔗 Verbinde mit Node...",
+  "roomAdded": "✅ {name} hinzugefügt!",
+  "@roomAdded": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "connectionFailed": "❌ Verbindung fehlgeschlagen",
+  "scanNodeSticker": "Node-Aufkleber scannen",
+  "addRoomManually": "Raum manuell hinzufügen",
+  "openDetails": "Details öffnen",
+  "rename": "Umbenennen",
+  "deleteRoom": "Raum löschen",
+  "save": "Speichern",
+  "deleteRoomQuestion": "Raum löschen?",
+  "deleteRoomConfirmText": "'{name}' wird gelöscht und das Gerät zurückgesetzt.",
+  "@deleteRoomConfirmText": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "delete": "Löschen",
+  "roomDeleted": "✅ {name} gelöscht",
+  "@roomDeleted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "errorWithDetail": "❌ Fehler: {detail}",
+  "@errorWithDetail": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "needTwoRoomsToCompare": "Mindestens 2 Räume zum Vergleichen nötig",
+  "co2Last24h": "24h CO₂",
+  "ventilationCountdown": "Stoßlüftung {time}",
+  "@ventilationCountdown": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "bluetoothOff": "Bluetooth ist ausgeschaltet",
+  "noProxyFound": "Keine Proxy-Node gefunden",
+  "pleaseConnectFirst": "Bitte zuerst verbinden",
+  "fanToggleFailed": "❌ Lüfter konnte nicht geschaltet werden",
+  "lightToggleFailed": "❌ Licht konnte nicht geschaltet werden",
+  "ventilationStopped": "🌬 Stoßlüftung beendet",
+  "ventilationFinished": "✅ Stoßlüftung {name} beendet",
+  "@ventilationFinished": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ventilationStarted": "🌬 Stoßlüftung {minutes} Min gestartet",
+  "@ventilationStarted": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  }
+,
+"compare": "Vergleichen",
+"report": "Bericht",
+"alarms": "Alarme"
+
+}

@@ -1,4 +1,4 @@
-name: Datelogger
+name: mesh_sense
 description: A Flutter project for CH582/CH592 Mesh Monitoring
 publish_to: 'none'
 
@@ -8,9 +8,14 @@ environment:
   sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
+  mobile_scanner: ^5.0.0
   flutter:
     sdk: flutter
-
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
   flutter_blue_plus: ^1.31.17
   permission_handler: ^11.3.1
   fl_chart: ^0.66.0
@@ -19,8 +24,17 @@ dependencies:
   share_plus: ^10.1.0
   cupertino_icons: ^1.0.8
   open_filex: ^4.4.0
+  pdf: ^3.10.7         # Für PDF-Reports
+  printing: ^5.12.0    # Für PDF-Export/Teilen
 
+dev_dependencies:
+  flutter_launcher_icons: ^0.13.1
 
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/logo.png"
 
 flutter:
   uses-material-design: true
+  generate: true

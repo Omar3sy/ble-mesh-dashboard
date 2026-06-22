@@ -1,0 +1,191 @@
+{
+  "@@locale": "en",
+  "appTitle": "MeshSense",
+  "rooms": "Rooms",
+  "dashboard": "Dashboard",
+  "settings": "Settings",
+  "connected": "Connected",
+  "disconnected": "Disconnected",
+  "notConnected": "Not connected",
+  "add": "Add",
+  "scanQrCode": "Scan QR code",
+  "control": "Control",
+  "fan": "Fan",
+  "light": "Light",
+  "sensor": "Sensor",
+  "on": "ON",
+  "off": "OFF",
+  "turnOn": "Turn on",
+  "turnOff": "Turn off",
+  "airQualityGood": "The air quality is good.",
+  "language": "Language",
+  "german": "German",
+  "english": "English",
+  "systemLanguage": "System language",
+  "systemReady": "System ready",
+  "meshOffline": "Mesh offline",
+  "searchingProxy": "Searching for best proxy node...",
+  "device": "Device",
+  "historyData": "History Data",
+  "faq": "FAQ",
+  "setupGuide": "Setup Guide",
+  "aboutApp": "About MeshSense",
+  "disconnect": "Disconnect",
+  "confirmDisconnect": "Do you really want to disconnect?",
+  "confirmDisconnectSubtitle": "Do you really want to disconnect from the master node? You will no longer receive sensor data.",
+  "cancel": "Cancel",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "co2Level": "CO₂ Level",
+  "ventilationRequired": "Ventilate!",
+  "immediateVentilation": "VENTILATE IMMEDIATELY!",
+  "okUnderstood": "OK, understood",
+  "navigation": "NAVIGATION",
+  "appearance": "APPEARANCE",
+  "lightMode": "Light",
+  "darkMode": "Dark",
+  "autoMode": "Auto",
+  "logging": "Logging",
+  "active": "Active",
+  "inactive": "Inactive",
+  "measureInterval": "Measurement interval",
+  "everyXMinutes": "Every {minutes} minutes",
+  "@everyXMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "autoFan": "Auto Fan",
+  "firmwareControlled": "Firmware controlled from CO₂ > 1000 ppm",
+  "helpInfo": "HELP & INFO",
+  "critical": "Critical",
+  "poor": "Poor",
+  "moderate": "Moderate",
+  "good": "Good",
+  "airGetsStuffy": "AIR GETS STUFFY",
+  "openWindowQuestion": "Open window?",
+  "criticalLuft": "🚨 CRITICAL!",
+  "badLuft": "⚠️ BAD AIR",
+  "pleaseVentilate": "Please ventilate!",
+  "noData": "No data",
+  "waitingForData": "Waiting for sensor data...",
+  "windowOpenRecommended": "Please open window",
+  "allValuesGreen": "All values in the green range",
+  "ofLimit": "of limit",
+  "warm": "Warm",
+  "cold": "Cold",
+  "comfort": "Comfort",
+  "tooHumid": "Too humid",
+  "tooDry": "Too dry",
+  "optimal": "Optimal",
+  "history": "History",
+  "points": "Points",
+  "gatheringData": "Gathering data...",
+  "sensorDisabled": "Sensor disabled",
+  "noDataReceived": "No data is being received",
+  "ventilationActive": "Boost ventilation active",
+  "fanStillRunning": "Fan still running {time}",
+  "@fanStillRunning": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "stop": "Stop",
+  "running": "Running",
+  "noControlAvailable": "No control available",
+  "onlySensorFunctions": "This room only has sensor functions",
+  "ventilationTitle": "Boost Ventilation",
+  "ventilationDescriptionActive": "Fan runs down automatically and then switches off",
+  "ventilationDescriptionInactive": "Switch on fan automatically for a set time",
+  "hot": "Hot",
+  "high": "High",
+  "bluetoothRequired": "Bluetooth required",
+  "activateBluetooth": "Please activate Bluetooth to receive sensor data.",
+  "selectDevice": "Select Device",
+  "noDevicesFound": "No devices found.",
+
+  "noRoomsYet": "No rooms yet",
+  "scanQrHint": "Scan the QR code on your node\nto add a room",
+  "tapToConnect": "Tap to connect",
+  "setupNode": "Set up node",
+  "newRoom": "New room",
+  "roomName": "Room name",
+  "roomNameHint": "e.g. Kitchen, Bath, Office...",
+  "equipment": "Equipment:",
+  "sensorDescription": "CO₂, Temp, Humidity",
+  "nodeTypeLabel": "Node type:",
+  "meshOnly": "Mesh-Only",
+  "setup": "Set up",
+  "nameRoom": "Name room",
+  "next": "Next",
+  "invalidQrCode": "❌ Invalid QR code",
+  "nodeAlreadyAdded": "⚠️ This node has already been added",
+  "invalidMacAddress": "❌ Invalid MAC address",
+  "connectingToNode": "🔗 Connecting to node...",
+  "roomAdded": "✅ {name} added!",
+  "@roomAdded": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "connectionFailed": "❌ Connection failed",
+  "scanNodeSticker": "Scan node sticker",
+  "addRoomManually": "Add room manually",
+  "openDetails": "Open details",
+  "rename": "Rename",
+  "deleteRoom": "Delete room",
+  "save": "Save",
+  "deleteRoomQuestion": "Delete room?",
+  "deleteRoomConfirmText": "'{name}' will be deleted and the device reset.",
+  "@deleteRoomConfirmText": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "delete": "Delete",
+  "roomDeleted": "✅ {name} deleted",
+  "@roomDeleted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "errorWithDetail": "❌ Error: {detail}",
+  "@errorWithDetail": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "needTwoRoomsToCompare": "At least 2 rooms needed to compare",
+  "co2Last24h": "24h CO₂",
+  "ventilationCountdown": "Boost ventilation {time}",
+  "@ventilationCountdown": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "bluetoothOff": "Bluetooth is turned off",
+  "noProxyFound": "No proxy node found",
+  "pleaseConnectFirst": "Please connect first",
+  "fanToggleFailed": "❌ Fan could not be switched",
+  "lightToggleFailed": "❌ Light could not be switched",
+  "ventilationStopped": "🌬 Boost ventilation stopped",
+  "ventilationFinished": "✅ Boost ventilation {name} finished",
+  "@ventilationFinished": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ventilationStarted": "🌬 Boost ventilation {minutes} min started",
+  "@ventilationStarted": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  }
+
+,
+"compare": "Compare",
+"report": "Report",
+"alarms": "Alarms"
+
+
+}

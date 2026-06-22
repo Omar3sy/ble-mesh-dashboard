@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Appweather</string>
+	<string>MeshSense</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>appweather</string>
+	<string>mesh_sense</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -45,5 +45,23 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Diese App verwendet Bluetooth, um sich mit den MeshSense-Sensorknoten zu verbinden und Raumdaten sowie Steuerbefehle zu übertragen.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Diese App verwendet Bluetooth, um Sensorknoten in der Nähe zu finden und zu verbinden.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Die Kamera wird benötigt, um QR-Codes der MeshSense-Nodes zu scannen.</string>
+
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+	</array>
+
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>de</string>
+		<string>en</string>
+	</array>
 </dict>
 </plist>
