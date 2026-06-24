@@ -7,6 +7,10 @@ import '../l10n/generated/app_localizations.dart';
 import '../services/ble_service.dart';
 import '../services/mesh_protocol.dart';
 import '../services/room_history_service.dart';
+import '../services/schedule_service.dart';
+import 'schedule_section.dart';
+
+import 'package:flutter/services.dart';
 
 class RoomDetailScreen extends StatefulWidget {
   final BleService bleService;
@@ -65,6 +69,7 @@ class _RoomDetailScreenState extends State<RoomDetailScreen>
   // Stoßlüftungs-Timer
   Timer? _ventTimer;
   int _ventRemainingSec = 0;
+  late final ScheduleService _scheduleService;
 
   // Capabilities aus Bitmaske
   bool get _showSensorData => true;
@@ -76,6 +81,8 @@ class _RoomDetailScreenState extends State<RoomDetailScreen>
   @override
   void initState() {
     super.initState();
+    _scheduleService = ScheduleService(widget.bleService);   // ← NEU
+
     if (widget.isMaster) _lcdOn = true;
 
     _btStateSub = FlutterBluePlus.adapterState.listen((state) {
@@ -432,6 +439,16 @@ class _RoomDetailScreenState extends State<RoomDetailScreen>
                   ),
                   const SizedBox(height: 12),
                 ],
+                if (_hasFan || _hasLight) ...[
+                  ScheduleSection(
+                    scheduleService: _scheduleService,
+                    addr: widget.addr,
+                    roomId: widget.roomId,
+                    hasLight: _hasLight,
+                    hasFan: _hasFan,
+                  ),
+                  const SizedBox(height: 12),
+                ],
 
                 // Wenn keine Controls verfügbar
                 if (!_hasFan && !_hasLight && !_hasSensorControl)
@@ -614,102 +631,116 @@ class _RoomDetailScreenState extends State<RoomDetailScreen>
     final isDark = theme.brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isOn ? color.withOpacity(0.08) : theme.cardColor,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isOn
-              ? color.withOpacity(0.4)
-              : (isDark ? Colors.white10 : Colors.black.withOpacity(0.05)),
-          width: isOn ? 1.5 : 1,
-        ),
-        boxShadow: isOn
-            ? [
-          BoxShadow(
-            color: color.withOpacity(0.15),
-            blurRadius: 20,
-            offset: const Offset(0, 6),
-          ),
-        ]
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: InkWell(
+        // Einziger Trigger für den Toggle. Der Switch unten ist
+        // rein visuell (kein eigener onChanged) damit ein Tap
+        // direkt auf den Switch nicht zusätzlich auslöst.
+        onTap: connected
+            ? () {
+          HapticFeedback.lightImpact();
+          onToggle(!isOn);
+        }
             : null,
-      ),
-      child: Column(
-        children: [
-          Row(
+        borderRadius: BorderRadius.circular(24),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            gradient: isOn
+                ? LinearGradient(
+              colors: [color.withOpacity(0.2), color.withOpacity(0.05)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            )
+                : null,
+            color: isOn ? null : theme.cardColor,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: isOn
+                  ? color.withOpacity(0.5)
+                  : (isDark ? Colors.white10 : Colors.black.withOpacity(0.05)),
+              width: isOn ? 2 : 1,
+            ),
+            boxShadow: isOn
+                ? [
+              BoxShadow(
+                color: color.withOpacity(0.15),
+                blurRadius: 15,
+                offset: const Offset(0, 8),
+              ),
+            ]
+                : null,
+          ),
+          child: Row(
             children: [
               AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
-                width: 48,
-                height: 48,
+                width: 52,
+                height: 52,
                 decoration: BoxDecoration(
-                  color: isOn ? color.withOpacity(0.2) : Colors.grey.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(14),
+                  color: isOn ? color : Colors.grey.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: isOn
+                      ? [
+                    BoxShadow(
+                      color: color.withOpacity(0.3),
+                      blurRadius: 8,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                      : null,
                 ),
-                child: Icon(icon,
-                    color: isOn ? color : Colors.grey, size: 24),
+                child: Icon(
+                  isOn ? Icons.power_settings_new_rounded : icon,
+                  // isDark-bewusst statt hartem Colors.black, damit
+                  // das Icon bei jeder Akzentfarbe und in beiden
+                  // Modi lesbar bleibt.
+                  color: isOn
+                      ? (isDark ? Colors.black87 : Colors.black)
+                      : Colors.grey,
+                  size: 26,
+                ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
-                        style: TextStyle(
-                          color: isDark ? Colors.white : Colors.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        )),
-                    const SizedBox(height: 2),
-                    Text(subtitle,
-                        style: TextStyle(
-                          color: isOn
-                              ? color
-                              : (isDark ? Colors.white : Colors.black)
-                              .withOpacity(0.5),
-                          fontSize: 12,
-                        )),
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: isDark ? Colors.white : Colors.black,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        color: (isDark ? Colors.white : Colors.black)
+                            .withOpacity(0.5),
+                        fontSize: 12,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: isOn ? color.withOpacity(0.15) : Colors.grey.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  isOn ? l10n.on : l10n.off,
-                  style: TextStyle(
-                    color: isOn ? color : Colors.grey,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 11,
-                  ),
+              // Rein visueller Status-Indikator. IgnorePointer
+              // verhindert, dass der Switch selbst Touch-Events
+              // abfängt — alle Taps gehen an den InkWell der Kachel.
+              IgnorePointer(
+                child: Switch.adaptive(
+                  value: isOn,
+                  onChanged: null,
+                  activeColor: color,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: connected ? () => onToggle(!isOn) : null,
-              icon: Icon(isOn ? Icons.power_settings_new : icon),
-              label: Text(isOn ? l10n.turnOff : l10n.turnOn),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: isOn ? Colors.redAccent.withOpacity(0.12) : color,
-                foregroundColor: isOn ? Colors.redAccent : Colors.black,
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -1097,14 +1128,34 @@ class _RoomDetailScreenState extends State<RoomDetailScreen>
       // FAB für Steuerung (nur wenn Controls verfügbar)
       // ═══════════════════════════════════════════════════
       floatingActionButton: _hasAnyControl
-          ? FloatingActionButton.extended(
-        onPressed: _showControlSheet,
-        backgroundColor: const Color(0xFF00BCD4),
-        foregroundColor: Colors.black,
-        elevation: 6,
-        icon: const Icon(Icons.tune_rounded),
-        label: Text(l10n.control,
-            style: const TextStyle(fontWeight: FontWeight.w600)),
+          ? Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(30),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF00BCD4).withOpacity(0.3),
+              blurRadius: 12,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: FloatingActionButton.extended(
+          onPressed: () {
+            HapticFeedback.mediumImpact();
+            _showControlSheet();
+          },
+          backgroundColor: const Color(0xFF00BCD4),
+          foregroundColor: Colors.black,
+          elevation: 0,
+          icon: const Icon(Icons.tune_rounded),
+          label: Text(
+            l10n.control,
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.5,
+            ),
+          ),
+        ),
       )
           : null,
     );

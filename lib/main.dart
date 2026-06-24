@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'services/ble_service.dart';
+import 'services/ble_lifecycle_observer.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/rooms_screen.dart';
 import 'services/permission_service.dart';
@@ -18,8 +19,9 @@ Future<void> main() async {
 
   await Hive.initFlutter();
   await Hive.openBox('sensor_cache');
+  await Hive.openBox('schedules');
   await Hive.openBox('rooms');
-  await Hive.box('rooms').clear();
+  // await Hive.box('rooms').clear();
   await Hive.openBox('settings');
 
   final settingsBox = Hive.box('settings');
@@ -46,8 +48,21 @@ class MeshSenseApp extends StatefulWidget {
 }
 
 class _MeshSenseAppState extends State<MeshSenseApp> {
+  // Der Observer gehört hier hin, nicht in HomeScreen: er muss genauso
+  // lange leben wie der globale bleService selbst (die ganze App-Laufzeit),
+  // unabhängig davon welcher Screen gerade angezeigt wird.
+  late final BleLifecycleObserver _lifecycleObserver;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleObserver = BleLifecycleObserver(bleService);
+    WidgetsBinding.instance.addObserver(_lifecycleObserver);
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(_lifecycleObserver);
     bleService.dispose();
     themeNotifier.dispose();
     localeNotifier.dispose();
@@ -89,7 +104,7 @@ class _MeshSenseAppState extends State<MeshSenseApp> {
                 scaffoldBackgroundColor: const Color(0xFF0D0D0D),
                 cardColor: const Color(0xFF1A1A1A),
                 primaryColor: const Color(0xFF00BCD4),
-                dividerColor: Colors.white.withOpacity(0.1),
+                dividerColor: Colors.white.withValues(alpha: 0.1),
               ),
               home: SplashScreen(bleService: bleService),
             );
@@ -150,11 +165,11 @@ class _HomeScreenState extends State<HomeScreen> {
         items: [
           BottomNavigationBarItem(
             icon: const Icon(Icons.dashboard),
-            label: l10n?.dashboard ?? "Dashboard",
+            label: l10n.dashboard,
           ),
           BottomNavigationBarItem(
             icon: const Icon(Icons.home),
-            label: l10n?.rooms ?? "Räume",
+            label: l10n.rooms,
           ),
         ],
       ),

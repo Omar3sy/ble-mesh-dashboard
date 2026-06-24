@@ -1283,8 +1283,10 @@ class BleService {
 
           connSub = device.connectionState.listen((state) {
             if (state == BluetoothConnectionState.disconnected) {
-              deviceDropped = true;
-              _log("Verbindung getrennt (erwartet nach Reboot)");
+              if (state == BluetoothConnectionState.disconnected) {
+                deviceDropped = true;
+                _log("Verbindung getrennt (erwartet nach Reboot)");
+              }
             }
           });
 
@@ -1425,6 +1427,29 @@ class BleService {
 
     connectedDevice = null;
   }
+
+  Future<void> disconnectForLifecycle() async {
+    if (connectedDevice == null) return;
+    _log("📴 App pausiert/beendet — Lifecycle-Disconnect");
+
+    _intentionalDisconnect = true;
+    _allowReconnect = false;
+    _reconnectTimer?.cancel();
+
+    try {
+      // Kein await auf Bestätigung - nur abschicken. Wenn das OS die
+      // App gleich danach hart killt, ist wenigstens der Disconnect-
+      // Request schon unterwegs zur Node.
+      unawaited(connectedDevice!.disconnect());
+    } catch (_) {
+      // Während des Shutdowns ignorieren wir Fehler hier bewusst -
+      // es gibt ohnehin keine Chance mehr, sauber zu reagieren.
+    }
+  }
+
+
+
+
 
   void startRtcAutoSync() {
     _rtcTimer?.cancel();
